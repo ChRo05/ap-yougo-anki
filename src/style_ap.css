@@ -1,0 +1,38 @@
+/* ここから AP版で足した部品 */
+.stars{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--sub);white-space:nowrap}
+.stars b{color:#8A5A00;letter-spacing:0;font-size:16px}
+:root[data-theme="dark"] .stars b{color:#FFD36B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stars b{color:#FFD36B}}
+.card .stars{position:absolute;top:10px;left:44px}
+.filter{display:flex;flex-wrap:wrap;gap:6px}
+.filter button{min-height:44px;padding:4px 12px;font-size:14px;border-radius:22px}
+.filter button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.rel{display:flex;flex-direction:column;gap:6px}
+.rel .grp{font-size:13px;color:var(--sub);font-weight:700}
+.rel .chips span.hd{font-weight:700;background:var(--soft)}
+.ai{font-size:13px;color:var(--sub);border-left:3px solid var(--line);padding-left:10px;line-height:1.55}
+details{font-size:13px;color:var(--sub)}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+details ul{margin:4px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--sub)}
+.terms{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.terms li{display:flex;justify-content:space-between;gap:10px;padding:6px 2px;border-bottom:1px solid var(--line)}
+.terms li.hd{font-weight:700;color:var(--sub);border-bottom:0;padding-top:12px;font-size:14px}
+.terms li.kid{padding-left:1.2em}
+.midh{font-size:14px;color:var(--sub);font-weight:700;margin-top:6px}
+.starrow{display:grid;grid-template-columns:5.4em 1fr 6.2em;gap:8px;align-items:center;font-size:14px}
+.starrow span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:14px;background:var(--soft);border-radius:10px;padding:10px 12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.filter button{position:relative}
+.barrow{grid-template-columns:11.5em 1fr 3.8em}
+.starrow{grid-template-columns:4.2em 1fr 7.4em}
+/* 事務局バッジ（02_badge-draft.html の1案：開いた本の印＋縦線＋名前、角丸の枠。IT計算問題アプリと同じ） */
+.jbadge{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:12px;padding:6px 10px;min-width:0}
+.jbadge-ic{width:22px;height:18px;flex:none}
+.jbadge-bar{width:1.5px;height:18px;background:var(--ink);flex:none}
+.jbadge-text{font-weight:bold;font-size:13px;letter-spacing:.02em;white-space:nowrap}
+@media (max-width:370px){.jbadge-text{font-size:11px}}
+.top .icon{white-space:nowrap}
+button:disabled{opacity:.42;cursor:not-allowed}
+.opts button:disabled,[data-act="unsure"]:disabled{opacity:1;cursor:default}

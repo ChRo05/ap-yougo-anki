@@ -1,0 +1,6 @@
+__pycache__/
+.env
+# 元データ（制作用）と途中のファイルは公開しない
+data/
+manual/img/
+test/shots/
