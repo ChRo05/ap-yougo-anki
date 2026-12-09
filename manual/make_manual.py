@@ -179,7 +179,7 @@ def main():
 <tr><td>端末を変える</td><td>設定の「記録をコピー」と「貼り付けて復元」を使う</td></tr></tbody></table>''')
 
     s.append('<h2 id="src">12. 出典</h2>' + ''.join(f'<p class="muted">{re.sub(r"(https?://[^ 　。）]+)", r"<a href=\"\\1\">\\1</a>", c)}</p>' for c in db['cite']))
-    s.append(f'<p class="muted">配布：学習教材コンテンツ事務局／制作：個人開発　{VERSION}</p>')
+    s.append(f'<p class="muted">配布元：学習教材コンテンツ事務局　制作：個人開発　{VERSION}</p>')
 
     html = f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>応用情報技術者用語暗記アプリ 操作マニュアル</title><style>{CSS}</style></head><body><main>{''.join(s)}</main></body></html>'''

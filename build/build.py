@@ -282,7 +282,7 @@ def build(p05, p06, out, fig_override=None):
             'ふりがなは自動で付けています。誤った読みが出ることがあります。',
             'このアプリはIPAが作成・承認・推薦したものではありません。内容は無保証です。',
         ],
-        'maker': '配布：学習教材コンテンツ事務局／制作：個人開発。無料の非公式学習アプリです。アプリのURL：https://chro05.github.io/ap-yougo-anki/ 使い方は操作マニュアル：https://chro05.github.io/ap-yougo-anki/manual/ を見てください。',
+        'maker': '配布元：学習教材コンテンツ事務局　制作：個人開発。無料の非公式学習アプリです。アプリのURL：https://chro05.github.io/ap-yougo-anki/ 使い方は操作マニュアル：https://chro05.github.io/ap-yougo-anki/manual/ を見てください。',
     }
 
     css = (ROOT / 'src/style_base.css').read_text(encoding='utf-8') + (ROOT / 'src/style_ap.css').read_text(encoding='utf-8')
