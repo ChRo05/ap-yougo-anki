@@ -1,4 +1,5 @@
 """応用情報技術者用語暗記アプリ（AP版）を1ファイルのHTMLに組み立てる。
+解説は data/05_解説下書き.csv（★★★）に、data/08_★2_解説下書き.csv（★★）があれば足して使う。
 
 使い方：python3 build/build.py                 （data/ の2つのCSV → index.html）
 　　　　python3 build/build.py 05.csv 06.csv 出力先.html
@@ -12,7 +13,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 ROOT = HERE.parent
-VER = '1.0（2026-12-09）'
+VER = '1.1（2026-12-16）'
 SEP = '／'
 
 # ---------- ふりがな ----------
@@ -27,6 +28,8 @@ FIX = {
     '要件定義': 'ようけんていぎ', '請負': 'うけおい', '内部統制': 'ないぶとうせい', '最頻値': 'さいひんち',
     '中央値': 'ちゅうおうち', '工数': 'こうすう', '稼働率': 'かどうりつ', '数値型': 'すうちがた',
     '分木': 'ぶんぎ', '分探索': 'ぶんたんさく', '2相': '2そう', 'プログラム間': 'プログラムかん', '他人': 'たにん', '即値': 'そくち',
+    # v1.1（★★の解説で見つけた誤読）
+    'どの局へ': 'どのきょくへ', '日本語': 'にほんご', '札をくれる': 'ふだをくれる', '札を見せれば': 'ふだをみせれば', '根本原因': 'こんぽんげんいん', '根本の': 'こんぽんの', '根本から': 'こんぽんから', '正しく': 'ただしく', '正しい': 'ただしい', '水道管': 'すいどうかん', '空になる': 'からになる', '鏡が映る': 'かがみがうつる', '一皿': 'ひとさら', '二人一組': 'ふたりひとくみ', '版を用意': 'はんをようい', '間の値': 'あいだのあたい', '（値）': '（あたい）', '分法': 'ぶんほう', '分探索木': 'ぶんたんさくぎ', '出入口': 'でいりぐち', '印刷所': 'いんさつじょ', '検問所': 'けんもんじょ', '預かり所': 'あずかりじょ', '何を': 'なにを', '何か': 'なにか', '何が': 'なにが', '何も': 'なにも', '歯の定期': 'はのていき',
 }
 FIX_RE = re.compile('|'.join(sorted(map(re.escape, FIX), key=len, reverse=True)))
 
@@ -139,6 +142,9 @@ def star(v):
 def build(p05, p06, out, fig_override=None):
     cards = read_csv(p06)
     expl = {r['カードID'].strip(): r for r in read_csv(p05)}
+    p08 = Path(p05).parent / '08_★2_解説下書き.csv'
+    if p08.exists():
+        expl.update({r['カードID'].strip(): r for r in read_csv(p08)})
     warn = []
 
     # 分類：大・中・小の列は重複を除いた一覧なので、小分類→中分類→大分類の対応表で組み直す。
@@ -255,7 +261,9 @@ def build(p05, p06, out, fig_override=None):
 
     for it in items:
         y = it.pop('yomi', None)
-        it['n'] = align(it['p'], y) if y else ruby(it['p'])
+        n = align(it['p'], y) if y else ruby(it['p'])
+        # 英数字・カタカナと漢字が混ざる語は、漢字の部分だけにふりがなを付ける
+        it['n'] = ruby(it['p']) if n.startswith('{%s|' % it['p']) and re.search(r'[0-9A-Za-zァ-ヶ]', it['p']) else n
         del it['orig']
         for key in ('pa', 'ch'):
             if not it[key]:

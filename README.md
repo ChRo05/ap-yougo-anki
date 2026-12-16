@@ -12,13 +12,13 @@
 
 ```
 pip install fugashi unidic-lite qrcode pillow playwright
-python3 build/build.py                               # data/ の2つのCSV → index.html
+python3 build/build.py                               # data/ の3つのCSV → index.html
 python3 manual/shots.py && python3 manual/make_manual.py   # 画面写真 → manual/index.html
 python3 test/shot.py index.html test/shots           # 全画面を操作して撮り、エラーを確かめる
 python3 test/quiz_check.py                           # クイズの選択肢の決まりを確かめる
 ```
 
-作るときは、Drive の 03_教材コンテンツ にある `05_解説下書き.csv` と `06_用語カード.csv` を `data/` に置く。
+作るときは、Drive の 03_教材コンテンツ にある `05_解説下書き.csv`・`08_★2_解説下書き.csv`・`06_用語カード.csv` を `data/` に置く。
 元データは制作用で配布しないため、リポジトリには入れない（.gitignore）。直すときは Drive 側を直し、写し直してから作り直す。
 
 ## 中身
@@ -40,6 +40,6 @@ python3 test/quiz_check.py                           # クイズの選択肢の�
 
 - 学習カード 4,946語＋グループ見出し 53件（`06_用語カード.csv` の「役割」列）。グループ見出しはクイズ・カード・★の数に入れない
 - ★ランク：IPA公開の午前問題（令和3年度春期〜令和7年度秋期の10回）で出た回の数。★★★ 7〜10回／★★ 3〜6回／★ 1〜2回／なし 0回
-- 解説：`05_解説下書き.csv`。「承認」列が空欄の語は画面に「AI下書き」と出す。AIの注釈は全部の解説に出す（確認済みでも外さない）
+- 解説：`05_解説下書き.csv`（50語）と `08_★2_解説下書き.csv`（210語）。合わせて ★★★ 54／★★ 190／★ 4／★なし 12。「承認」列が空欄の語は画面に「AI下書き」と出す。AIの注釈は全部の解説に出す（確認済みでも外さない）
 - クイズは解説がある語から出す。誤答の選択肢は、同じ小分類 → 同じ大分類 → 全体の順で選び、親・子・関連カードの語は除く
 - 出典：IPA「応用情報技術者試験（レベル3）シラバス Ver.7.2」 https://www.ipa.go.jp/shiken/syllabus/gaiyou.html 。シラバスのPDFと過去問の問題文はアプリに含めない

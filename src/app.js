@@ -243,7 +243,7 @@ function startQuiz(f,mode){
   sess={type:'quiz',mode,list,i:0,t0:Date.now(),ok:0,n:0,done:false,f,ans:null,opts:list.length?options(list[0]):[]};view='quiz';render()}
 V.quiz=()=>{
   const s=sess;if(s.done)return result();
-  if(!s.list.length)return `${topbar('クイズ','home')}<p>この絞り込みでは、解説がある語がありません。重要度の絞り込みを「すべて」か「★★★」にしてください。</p>`;
+  if(!s.list.length)return `${topbar('クイズ','home')}<p>この絞り込みでは、解説がある語がありません。重要度の絞り込みを「すべて」「★★★」「★★」のどれかにしてください。</p>`;
   const it=s.list[s.i],a=s.ans;
   return `<div class="deck">${sessBar()}<div class="stack">
   <p class="muted">この説明に合う語はどれ？</p><p class="qtext">${rb(it.q||it.l[0])}</p>
