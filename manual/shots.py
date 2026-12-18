@@ -50,10 +50,13 @@ async def main():
         await pg.reload()
 
         async def shot(name, marks, full=False):
+            if full:  # 縦に長い写真では、下のメニューが途中に重ならないようにする
+                await pg.evaluate("document.querySelector('#nav').style.position='static'")
             await pg.evaluate(MARK, marks)
             await pg.wait_for_timeout(120)
             await pg.screenshot(path=str(IMG / f'{name}.png'), full_page=full)
             await pg.evaluate("document.querySelectorAll('.mkr').forEach(e=>e.remove())")
+            await pg.evaluate("document.querySelector('#nav').style.position=''")
 
         await shot('01_home', [['.filter', 1], ['[data-act="quiz"]', 2], ['[data-act="cards"]', 3], ['nav', 4, 6, -14]])
         # クイズ

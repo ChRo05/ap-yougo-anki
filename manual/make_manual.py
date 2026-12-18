@@ -15,7 +15,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 IMG = ROOT / 'manual' / 'img'
 APP_URL = 'https://chro05.github.io/ap-yougo-anki/'
-VERSION = '第2版（2026-12-16）'
+VERSION = '第3版（2026-12-17）'
 
 db = json.loads(re.search(r'const DB=(\{.*?\});\n', (ROOT / 'index.html').read_text(encoding='utf-8'), re.S).group(1))
 learn = [i for i in db['items'] if not i['h']]
@@ -39,6 +39,10 @@ def qr_svg(url):
     img = qrcode.make(url, image_factory=qrcode.image.svg.SvgPathImage, box_size=10, border=2)
     svg = img.to_string(encoding='unicode')
     return svg.replace('<svg ', '<svg role="img" aria-label="アプリを開くQRコード（URLは右に書いてあります）" ', 1)
+
+
+def link(text):
+    return re.sub(r'(https?://[^ 　。）]+)', lambda m: f'<a class="url" href="{m.group(1)}">{m.group(1)}</a>', text)
 
 
 def block(title, img, items, sub=''):
@@ -89,7 +93,7 @@ th{background:var(--soft)}
 def main():
     s = []
     s.append(f'''<header>{BADGE}<h1>応用情報技術者用語暗記アプリ 操作マニュアル</h1>
-<p class="muted">{VERSION}　対象：応用情報技術者試験（AP）を受ける高校生・大学生・社会人</p></header>
+<p class="muted">{VERSION}　対象：応用情報技術者試験（AP）を受ける高校生・大学生・社会人。この試験は2026年度で終了予定です（IPA発表）</p></header>
 <div class="card hero">{qr_svg(APP_URL)}<div><p><b>スマホのカメラで読むと、アプリが開きます</b></p>
 <p class="url"><a href="{APP_URL}">{APP_URL}</a></p>
 <p class="muted">無料。登録もインストールもいりません。記録はあなたの端末の中だけに残り、どこにも送りません。</p></div></div>''')
@@ -129,7 +133,7 @@ def main():
         + block('裏（解説がまだない語）', shot('06_card_back_pos', 'カードの裏。シラバスでの位置の図、同じ分類の語、解説がない語のお知らせ。'), [
             'シラバスでの位置（大分類 › 中分類 › 小分類）と、同じ分類の語',
             '解説がまだない語の印。位置と、まとめる語・含まれる語で覚えます',
-            'シラバスのページと、直近10回の午前で出た回数']))
+            'シラバスのページと、直近10回の科目A（旧・午前）で出た回数']))
 
     s.append('<h2 id="genre">5. ジャンル</h2>' + block('分野を選ぶ', shot('07_genre', 'ジャンル画面。重要度の絞り込みと、テクノロジ系・マネジメント系・ストラテジ系の9つの大分類。'), [
         '重要度で絞り込む（ホームと同じ設定）',
@@ -150,14 +154,14 @@ def main():
             '記録をコピー', '貼り付けて復元']))
 
     s.append(f'''<h2 id="star">7. ★（重要度）の決め方</h2>
-<p>IPAが公開している応用情報技術者試験の午前問題（令和3年度春期〜令和7年度秋期の10回）で、その語が出た回の数を数えました。</p>
+<p>IPAが公開している応用情報技術者試験の午前問題（いまの科目A。令和3年度春期〜令和7年度秋期の10回）で、その語が出た回の数を数えました。</p>
 <table><thead><tr><th scope="col">重要度</th><th scope="col">出た回の数</th><th scope="col">語の数</th></tr></thead><tbody>
 <tr><td>★★★ 重要度3</td><td>7〜10回</td><td>{N[3]}語</td></tr><tr><td>★★ 重要度2</td><td>3〜6回</td><td>{N[2]}語</td></tr>
 <tr><td>★ 重要度1</td><td>1〜2回</td><td>{N[1]}語</td></tr><tr><td>★なし</td><td>0回（シラバスにだけある語）</td><td>{N[0]:,}語</td></tr></tbody></table>
 <p class="muted">字が同じでも、シラバスと違う意味で出た問題は数えていません。2026年度からの試験はCBT方式で問題が公開されないため、この10回で数えています。</p>''')
 
     s.append(f'''<h2 id="ai">8. 解説とAIの注釈</h2>
-<p>解説は、IPAのシラバスと公開過去問だけを根拠に、AIが下書きしました。いまは{len(EX)}語（★★★と★★の全部と、ほか{sum(1 for i in EX if i["r"]<2)}語）にあり、製作者が確認を終えた語は{EX_OK}語です。確認前の解説には「AI下書き」の印が付きます。</p>
+<p>解説は、IPAのシラバスと公開過去問、公的機関や規格の公式ページを根拠に、AIが下書きしました。いまは{len(EX)}語（★★★と★★の全部と、ほか{sum(1 for i in EX if i["r"]<2)}語）にあり、製作者が確認を終えた語は{EX_OK}語です。確認前の解説には「AI下書き」の印が付きます。</p>
 <p class="note">{db['aiNote']}</p>
 <p class="muted">この注釈は、すべての解説の下に出ます。製作者が確認した語でも外しません。語ごとの出典（資料名・問番号）は、解説の下の「出典」を押すと出ます。</p>''')
 
@@ -178,7 +182,7 @@ def main():
 <tr><td>ふりがなの読みがおかしい</td><td>ふりがなは自動で付けています。誤った読みが出ることがあります</td></tr>
 <tr><td>端末を変える</td><td>設定の「記録をコピー」と「貼り付けて復元」を使う</td></tr></tbody></table>''')
 
-    s.append('<h2 id="src">12. 出典</h2>' + ''.join(f'<p class="muted">{re.sub(r"(https?://[^ 　。）]+)", r"<a href=\"\\1\">\\1</a>", c)}</p>' for c in db['cite']))
+    s.append('<h2 id="src">12. 出典</h2>' + ''.join(f'<p class="muted">{link(c)}</p>' for c in db['cite']))
     s.append(f'<p class="muted">配布元：学習教材コンテンツ事務局　制作：個人開発　{VERSION}</p>')
 
     html = f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

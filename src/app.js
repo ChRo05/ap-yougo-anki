@@ -88,6 +88,7 @@ V.home=()=>{
   const all=pool(),l=all.filter(learned).length,d=dueCount(),st=streak(),w=weak().length,qn=quizN();
   const seen=all.filter(i=>S.cards[i.k]).length;
   return `${topbar('応用情報 用語')}<div class="stack">
+  <p class="muted">いまの応用情報技術者試験に対応しています。この試験は2026年度で終了予定です（IPA発表）。</p>
   ${starFilter()}
   <div class="today">
     <div><span class="num">${d||SET}</span> <span>${d?'語の復習があります':'問で今日のひと区切り'}</span></div>
@@ -193,7 +194,7 @@ function relBlock(it){
 function srcBlock(it){
   if(!it.l)return '';
   return `<p class="ai">${esc(DB.aiNote)}</p><details><summary>出典（${it.src.length}件）と根拠の原文</summary><ul>${it.src.map(x=>`<li>${link(esc(x))}</li>`).join('')}${it.why?`<li>根拠の原文：${esc(it.why)}</li>`:''}</ul></details>`}
-const meta=it=>`<div class="meta"><span>シラバス p.${esc(it.pg)}</span><span>午前の出題 ${it.c}回（直近10回）</span></div>`;
+const meta=it=>`<div class="meta"><span>シラバス p.${esc(it.pg)}</span><span>科目A（旧・午前）の出題 ${it.c}回（直近10回）</span></div>`;
 function explain(it){
   if(it.l)return `<div class="lay"><b>一言で言うと</b><div class="one"><span class="m">${rb(it.l[0])}</span></div></div>${fig(it)}<div class="lay"><b>身近な例え</b><p>${rb(it.l[1])}</p></div><div class="lay"><b>試験対策の要点</b><p>${rb(it.l[2])}</p></div>`;
   return `${posFig(it)}<p class="note">この語には解説がまだありません。シラバスでの位置と、まとめる語・含まれる語で覚えます。</p>`}

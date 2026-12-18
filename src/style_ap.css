@@ -36,3 +36,5 @@ details ul{margin:4px 0 0;padding-left:1.2em;display:flex;flex-direction:column;
 .top .icon{white-space:nowrap}
 button:disabled{opacity:.42;cursor:not-allowed}
 .opts button:disabled,[data-act="unsure"]:disabled{opacity:1;cursor:default}
+/* 長いURLを画面の幅で折り返す（v1.2） */
+a{overflow-wrap:anywhere}
