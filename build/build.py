@@ -13,7 +13,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 ROOT = HERE.parent
-VER = '1.3（2026-12-23）'
+VER = '1.4（2026-12-23）'
 SEP = '／'
 
 # ---------- ふりがな ----------

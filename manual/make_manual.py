@@ -15,7 +15,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 IMG = ROOT / 'manual' / 'img'
 APP_URL = 'https://chro05.github.io/ap-yougo-anki/'
-VERSION = '第4版（2026-12-23）'
+VERSION = '第5版（2026-12-23）'
 
 db = json.loads(re.search(r'const DB=(\{.*?\});\n', (ROOT / 'index.html').read_text(encoding='utf-8'), re.S).group(1))
 learn = [i for i in db['items'] if not i['h']]
@@ -179,7 +179,8 @@ def main():
 <tr><td>記録が消えた</td><td>同じ端末の同じブラウザで開いているか確かめる。バックアップの文字があれば、設定から復元する</td></tr>
 <tr><td>クイズのボタンが押せない</td><td>重要度の絞り込みを「すべて」「★★★」「★★」のどれかにする。クイズは解説がある語から出ます</td></tr>
 <tr><td>ふりがなを消したい・出したい</td><td>画面右上の「ルビ」ボタンを押す（全部→タップ→なし）</td></tr>
-<tr><td>ふりがなの読みがおかしい</td><td>ふりがなは自動で付けています。誤った読みが出ることがあります</td></tr>
+<tr><td>ふりがなの読みがおかしい</td><td>ふりがなは自動で付けています。誤った読みを見つけたら、<a href="https://docs.google.com/forms/d/e/1FAIpQLScLtb47YfkpsdGQOEHch7tLY0AkCXRGgyC7BYW2plznHrOh0w/viewform" target="_blank" rel="noopener">誤りの報告・感想フォーム</a>から教えてください</td></tr>
+<tr><td>解説・図・★の誤りを見つけた。感想を伝えたい</td><td><a href="https://docs.google.com/forms/d/e/1FAIpQLScLtb47YfkpsdGQOEHch7tLY0AkCXRGgyC7BYW2plznHrOh0w/viewform" target="_blank" rel="noopener">誤りの報告・感想フォーム</a>から、語の名前を添えて送ってください。1〜2分で終わります。名前は書きません。返信がほしいときだけ、メールアドレスを書いてください。設定の画面の「フォームを開く」からも送れます</td></tr>
 <tr><td>端末を変える</td><td>設定の「記録をコピー」と「貼り付けて復元」を使う</td></tr></tbody></table>''')
 
     s.append('<h2 id="src">12. 出典</h2>' + ''.join(f'<p class="muted">{link(c)}</p>' for c in db['cite']))

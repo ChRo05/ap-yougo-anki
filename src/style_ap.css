@@ -38,3 +38,6 @@ button:disabled{opacity:.42;cursor:not-allowed}
 .opts button:disabled,[data-act="unsure"]:disabled{opacity:1;cursor:default}
 /* 長いURLを画面の幅で折り返す（v1.2） */
 a{overflow-wrap:anywhere}
+
+/* リンクをボタンの形で見せる（v1.4 誤りの報告・感想フォーム） */
+.btnlink{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;padding:8px 14px;text-decoration:none}

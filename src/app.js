@@ -152,6 +152,7 @@ V.log=()=>{
   <div class="list">${g.map(x=>`<div class="barrow"><span>${esc(x.l)}</span><div class="meter"><i style="width:${x.v*100}%"></i></div><span>${x.c}/${x.t}</span></div>`).join('')}</div>
   <p class="muted">「覚えた」は、次の出題が2日以上先で、弱点に入っていない語です。</p>
   </div>`};
+const FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLScLtb47YfkpsdGQOEHch7tLY0AkCXRGgyC7BYW2plznHrOh0w/viewform'; // 誤りの報告・感想フォーム
 V.settings=()=>{
   const ex=LEARN.filter(hasL),ap=ex.filter(i=>!i.u).length;
   return `${topbar('設定','home')}<div class="stack">
@@ -163,6 +164,8 @@ V.settings=()=>{
   <div class="row2"><button data-act="copy">記録をコピー</button><button data-act="restore">貼り付けて復元</button></div>
   <textarea id="bk" aria-label="バックアップの文字"></textarea><p class="muted" id="bkMsg" role="status"></p>
   <button data-act="reset" id="resetBtn">記録をすべて消す</button>
+  <h3>誤りの報告・感想</h3><p class="muted">解説・図・★・ふりがなの誤りや、使いにくい所を教えてください。1〜2分で終わります。名前は書きません。Googleフォームが開きます（通信が必要です）。</p>
+  <a class="primary btnlink" href="${FORM_URL}" target="_blank" rel="noopener">フォームを開く</a>
   <h3>収録している語</h3><p class="muted">学習カード ${LEARN.length}語（★★★ ${LEARN.filter(i=>i.r===3).length}／★★ ${LEARN.filter(i=>i.r===2).length}／★ ${LEARN.filter(i=>i.r===1).length}／★なし ${LEARN.filter(i=>!i.r).length}）と、関連する語をまとめる見出し ${ALL.length-LEARN.length}件。解説がある語は${ex.length}語で、うち${ap}語は製作者が確認済み、${ex.length-ap}語は「AI下書き」です。</p>
   <h3>出典</h3><p class="muted">${DB.cite.map(c=>link(rb(c))).join('</p><p class="muted">')}</p>
   <h3>AIの注釈</h3><p class="muted">${esc(DB.aiNote)}語ごとの出典は、カードの解説の下にある「出典」に示しています。</p>
