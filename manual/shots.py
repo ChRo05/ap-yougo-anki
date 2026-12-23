@@ -66,8 +66,9 @@ async def main():
         await pg.click(f'[data-opt="{right}"]')
         await shot('03_quiz_answer', [['.opts .good', 1], ['.fb .ai', 2], ['[data-act="unsure"]', 3], ['[data-act="next"]', 4]], full=True)
         await pg.click('[data-act="quit"]')
-        # カード（解説あり）
+        # カード（解説あり）。「AI下書き」の印を説明するため、まだ承認していない語のうち★の多い語を出す
         await pg.click('[data-act="cards"]')
+        await pg.evaluate("sess.list[0]=LEARN.filter(i=>i.l&&i.u).sort((a,b)=>b.r-a.r||b.c-a.c)[0];render()")
         await shot('04_card_front', [['#card .stars', 1, -8, -12], ['.term', 2]])
         await pg.click('#card')
         await shot('05_card_back', [['#card .badge', 1, -30, -8], ['.one', 2], ['.fig', 3], ['.grades', 4]], full=True)

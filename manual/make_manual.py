@@ -15,7 +15,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 IMG = ROOT / 'manual' / 'img'
 APP_URL = 'https://chro05.github.io/ap-yougo-anki/'
-VERSION = '第3版（2026-12-17）'
+VERSION = '第4版（2026-12-23）'
 
 db = json.loads(re.search(r'const DB=(\{.*?\});\n', (ROOT / 'index.html').read_text(encoding='utf-8'), re.S).group(1))
 learn = [i for i in db['items'] if not i['h']]
@@ -126,7 +126,7 @@ def main():
     s.append('<h2 id="cards">4. カードで覚える</h2>' + block('表', shot('04_card_front', 'カードの表。左上に重要度の星、中央に語。'), [
         '重要度（★の数）', '語を見て意味を思い出す。カードを押すとめくれます（スペースキーでも）'])
         + block('裏（解説がある語）', shot('05_card_back', 'カードの裏。一言で言うと、図、身近な例え、試験対策の要点、覚え具合の4つのボタン。'), [
-            '「AI下書き」は、製作者の確認がまだの解説です',
+            '「AI下書き」は、製作者の確認がまだの解説に付く印です。確認が済んだ語には付きません',
             '一言で言うと。続いて身近な例え、試験対策の要点（問番号つき）',
             '図。語の流れや関係を見て覚えます',
             '覚え具合を4段階で押す。ボタンの下が次に出る日。右へ払うと「簡単」、左へ払うと「覚えていない」（キーは1〜4）'])
