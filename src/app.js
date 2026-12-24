@@ -88,7 +88,7 @@ V.home=()=>{
   const all=pool(),l=all.filter(learned).length,d=dueCount(),st=streak(),w=weak().length,qn=quizN();
   const seen=all.filter(i=>S.cards[i.k]).length;
   return `${topbar('応用情報 用語')}<div class="stack">
-  <p class="muted">いまの応用情報技術者試験に対応しています。この試験は2026年度で終了予定です（IPA発表）。</p>
+  <p class="muted">いまの応用情報技術者試験に対応しています。この試験は2026年度で終了します（IPA発表）。</p>
   ${starFilter()}
   <div class="today">
     <div><span class="num">${d||SET}</span> <span>${d?'語の復習があります':'問で今日のひと区切り'}</span></div>

@@ -15,7 +15,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 IMG = ROOT / 'manual' / 'img'
 APP_URL = 'https://chro05.github.io/ap-yougo-anki/'
-VERSION = '第5版（2026-12-23）'
+VERSION = '第6版（2026-12-24）'
 
 db = json.loads(re.search(r'const DB=(\{.*?\});\n', (ROOT / 'index.html').read_text(encoding='utf-8'), re.S).group(1))
 learn = [i for i in db['items'] if not i['h']]
@@ -93,7 +93,7 @@ th{background:var(--soft)}
 def main():
     s = []
     s.append(f'''<header>{BADGE}<h1>応用情報技術者用語暗記アプリ 操作マニュアル</h1>
-<p class="muted">{VERSION}　対象：応用情報技術者試験（AP）を受ける高校生・大学生・社会人。この試験は2026年度で終了予定です（IPA発表）</p></header>
+<p class="muted">{VERSION}　対象：応用情報技術者試験（AP）を受ける高校生・大学生・社会人。この試験は2026年度で終了します（IPA発表）</p></header>
 <div class="card hero">{qr_svg(APP_URL)}<div><p><b>スマホのカメラで読むと、アプリが開きます</b></p>
 <p class="url"><a href="{APP_URL}">{APP_URL}</a></p>
 <p class="muted">無料。登録もインストールもいりません。記録はあなたの端末の中だけに残り、どこにも送りません。</p></div></div>''')

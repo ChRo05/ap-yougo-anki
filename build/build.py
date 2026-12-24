@@ -13,7 +13,9 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 ROOT = HERE.parent
-VER = '1.4（2026-12-23）'
+VER = '1.5（2026-12-24）'
+# IPAが2026-12-22に版番号の付け方だけを変えた（中身は同じ）。CSVの原文は直さず、ここで新しい表記にそろえる
+SYL_VER = ('シラバス Ver.7.2', 'シラバス Ver.1.7.2')
 SEP = '／'
 
 # ---------- ふりがな ----------
@@ -242,8 +244,8 @@ def build(p05, p06, out, fig_override=None):
         if q:
             it['q'] = ruby(q)
         it['u'] = 0 if e.get('承認', '').strip() in ('○', '◯', '〇') else 1
-        it['src'] = [x.strip() for x in re.split(r'\s*／\s*(?=出典：)', e.get('出典', '')) if x.strip()]
-        why = e.get('根拠の原文', '').strip()
+        it['src'] = [x.strip() for x in re.split(r'\s*／\s*(?=出典：)', e.get('出典', '').replace(*SYL_VER)) if x.strip()]
+        why = e.get('根拠の原文', '').strip().replace(*SYL_VER)
         for a, z in RUBY_MIX.items():
             why = why.replace(a, z)
         it['why'] = why
@@ -287,8 +289,8 @@ def build(p05, p06, out, fig_override=None):
         'items': items,
         'aiNote': ai_note or 'この解説はIPA公開資料などを基にAIが要約したものであり、正確でない場合があります。',
         'cite': [
-            '対象の試験　いまの応用情報技術者試験（シラバス Ver.7.2）です。IPAは、いまの試験制度を2026年度の試験で終了する予定と発表しています（2026年3月31日公表） https://www.ipa.go.jp/shiken/syllabus/henkou/2025/20260331.html 。',
-            '用語・分類・シラバスのページ　出典：情報処理推進機構（IPA）「応用情報技術者試験（レベル3）シラバス Ver.7.2」 https://www.ipa.go.jp/shiken/syllabus/gaiyou.html 。用語はシラバスの原文のまま使い、ふりがな・★ランク・解説・図・語のまとめ方を加えています（シラバスを基に作成）。シラバスのPDFはアプリに含めていません。',
+            '対象の試験　いまの応用情報技術者試験（シラバス Ver.1.7.2。旧表記 Ver.7.2）です。IPAは、この試験を2026年度で終了すると発表しています（2026年12月22日公開） https://www.ipa.go.jp/shiken/syllabus/henkou/2026/20261222.html 。',
+            '用語・分類・シラバスのページ　出典：情報処理推進機構（IPA）「応用情報技術者試験（レベル3）シラバス Ver.1.7.2」 https://www.ipa.go.jp/shiken/syllabus/gaiyou.html 。用語はシラバスの原文のまま使い、ふりがな・★ランク・解説・図・語のまとめ方を加えています（シラバスを基に作成）。シラバスのPDFはアプリに含めていません。',
             '★ランク　IPAが公開している応用情報技術者試験の午前問題（いまの科目A。令和3年度春期〜令和7年度秋期の10回）で、その語が出た回の数を数えて決めました。令和8年度からは問題が公開されていないため、この10回が最新です（ https://www.ipa.go.jp/news/2026/shiken_20261105.html ）。★★★＝7〜10回、★★＝3〜6回、★＝1〜2回、★なし＝0回。問題文はアプリに含めていません。',
             'ふりがなは自動で付けています。誤った読みが出ることがあります。',
             'このアプリはIPAが作成・承認・推薦したものではありません。内容は無保証です。',
