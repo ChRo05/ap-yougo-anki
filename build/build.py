@@ -244,7 +244,7 @@ def build(p05, p06, out, fig_override=None):
         if q:
             it['q'] = ruby(q)
         it['u'] = 0 if e.get('承認', '').strip() in ('○', '◯', '〇') else 1
-        it['src'] = [x.strip() for x in re.split(r'\s*／\s*(?=出典：)', e.get('出典', '').replace(*SYL_VER)) if x.strip()]
+        it['src'] = [x.strip() for x in re.split(r'\s*／\s*(?=出典：|照合に使った資料：)', e.get('出典', '').replace(*SYL_VER)) if x.strip()]
         why = e.get('根拠の原文', '').strip().replace(*SYL_VER)
         for a, z in RUBY_MIX.items():
             why = why.replace(a, z)
