@@ -5,7 +5,7 @@
 　　　　python3 build/build.py 05.csv 06.csv 出力先.html
 - 元データ（CSV）は読むだけで変えない
 - ふりがなは自動付与（fugashi + unidic-lite）。誤読の可能性がある
-- 「承認」列に○がある解説だけ「AI下書き」の表示を外す（空欄やほかの文字は外さない）
+- 「承認」列に○がある解説だけ「AI点検済み」の表示を外す（空欄やほかの文字は外さない）
 """
 import csv, json, re, sys, unicodedata
 from collections import OrderedDict, defaultdict
@@ -13,7 +13,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 ROOT = HERE.parent
-VER = '1.5（2026-12-24）'
+VER = '1.6（2026-12-24）'
 # IPAが2026-12-22に版番号の付け方だけを変えた（中身は同じ）。CSVの原文は直さず、ここで新しい表記にそろえる
 SYL_VER = ('シラバス Ver.7.2', 'シラバス Ver.1.7.2')
 SEP = '／'

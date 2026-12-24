@@ -166,7 +166,7 @@ V.settings=()=>{
   <button data-act="reset" id="resetBtn">記録をすべて消す</button>
   <h3>誤りの報告・感想</h3><p class="muted">解説・図・★・ふりがなの誤りや、使いにくい所を教えてください。1〜2分で終わります。名前は書きません。Googleフォームが開きます（通信が必要です）。</p>
   <a class="primary btnlink" href="${FORM_URL}" target="_blank" rel="noopener">フォームを開く</a>
-  <h3>収録している語</h3><p class="muted">学習カード ${LEARN.length}語（★★★ ${LEARN.filter(i=>i.r===3).length}／★★ ${LEARN.filter(i=>i.r===2).length}／★ ${LEARN.filter(i=>i.r===1).length}／★なし ${LEARN.filter(i=>!i.r).length}）と、関連する語をまとめる見出し ${ALL.length-LEARN.length}件。解説がある語は${ex.length}語で、うち${ap}語は製作者が確認済み、${ex.length-ap}語は「AI下書き」です。</p>
+  <h3>収録している語</h3><p class="muted">学習カード ${LEARN.length}語（★★★ ${LEARN.filter(i=>i.r===3).length}／★★ ${LEARN.filter(i=>i.r===2).length}／★ ${LEARN.filter(i=>i.r===1).length}／★なし ${LEARN.filter(i=>!i.r).length}）と、関連する語をまとめる見出し ${ALL.length-LEARN.length}件。解説がある語は${ex.length}語で、うち${ap}語は製作者が確認済み、${ex.length-ap}語は「AI点検済み」です。AIが書き、過去問題と公的資料などに照らしてAIが点検しました（製作者は未確認）。</p>
   <h3>出典</h3><p class="muted">${DB.cite.map(c=>link(rb(c))).join('</p><p class="muted">')}</p>
   <h3>AIの注釈</h3><p class="muted">${esc(DB.aiNote)}語ごとの出典は、カードの解説の下にある「出典」に示しています。</p>
   <h3>使い方と配布</h3><p class="muted">${link(esc(DB.maker))}</p>
@@ -211,7 +211,7 @@ V.cards=()=>{
   if(!s.list.length)return `${topbar('カード','home')}<p>この絞り込みでは出せる語がありません。重要度の絞り込みを「すべて」にしてください。</p>`;
   const it=s.list[s.i],c=S.cards[it.k]||{};
   if(!s.flip)return `<div class="deck">${sessBar()}<div class="card front" id="card" role="button" tabindex="0" aria-label="カードをめくる">${starTag(it)}<div class="term">${rb(it.n)}</div></div><p class="hint">タップでめくる</p></div>`;
-  return `<div class="deck">${sessBar()}<div class="card" id="card">${starTag(it)}${it.l&&it.u?'<span class="badge">AI下書き</span>':''}<div class="head">${rb(it.n)}</div>${explain(it)}${relBlock(it)}${meta(it)}${srcBlock(it)}<div class="stamp" id="stamp"></div></div>
+  return `<div class="deck">${sessBar()}<div class="card" id="card">${starTag(it)}${it.l&&it.u?'<span class="badge">AI点検済み</span>':''}<div class="head">${rb(it.n)}</div>${explain(it)}${relBlock(it)}${meta(it)}${srcBlock(it)}<div class="stamp" id="stamp"></div></div>
   <p class="hint"><span>→ 右スワイプで簡単</span>　<span>← 左スワイプで覚えていない</span></p>
   <div class="grades">${[['again','× 覚えていない',0],['','難しい',1],['','普通',2],['easy','○ 簡単',3]].map(([k,l,g])=>`<button class="${k}" data-grade="${g}"><span>${l}</span><span class="sm">${preview(c,g)}</span></button>`).join('')}</div></div>`};
 function rate(g){
@@ -252,7 +252,7 @@ V.quiz=()=>{
   return `<div class="deck">${sessBar()}<div class="stack">
   <p class="muted">この説明に合う語はどれ？</p><p class="qtext">${rb(it.q||it.l[0])}</p>
   <div class="opts">${s.opts.map((o,i)=>{let c='',m='';if(a!==null){if(o.k===it.k){c='good';m='○'}else if(i===a){c='bad';m='×'}}return `<button class="${c}" data-opt="${i}" ${a!==null?'disabled':''}><span class="mk">${m||i+1}</span><span>${rb(o.n)}</span></button>`}).join('')}</div>
-  ${a!==null?(()=>{const right=s.opts[a].k===it.k;return `<div class="fb" role="status"><div class="v ${right?'ok':'ng'}">${right?'○ 正解':'× 惜しい。解説を確認'}</div><div>${starTag(it)}${it.u?'　<span class="muted">AI下書き</span>':''}</div><p><b>${rb(it.n)}</b>：${rb(it.l[0])}</p>${fig(it)}<p>${rb(it.l[1])}</p><p class="muted">${rb(it.l[2])}</p>${srcBlock(it)}</div><div class="row2">${right?`<button data-act="unsure" ${s.un?'disabled':''}>${s.un?'弱点に入れました':'自信なし'}</button>`:'<span></span>'}<button class="primary" data-act="next">次へ</button></div>`})():''}
+  ${a!==null?(()=>{const right=s.opts[a].k===it.k;return `<div class="fb" role="status"><div class="v ${right?'ok':'ng'}">${right?'○ 正解':'× 惜しい。解説を確認'}</div><div>${starTag(it)}${it.u?'　<span class="muted">AI点検済み</span>':''}</div><p><b>${rb(it.n)}</b>：${rb(it.l[0])}</p>${fig(it)}<p>${rb(it.l[1])}</p><p class="muted">${rb(it.l[2])}</p>${srcBlock(it)}</div><div class="row2">${right?`<button data-act="unsure" ${s.un?'disabled':''}>${s.un?'弱点に入れました':'自信なし'}</button>`:'<span></span>'}<button class="primary" data-act="next">次へ</button></div>`})():''}
   </div></div>`};
 function answer(i){
   const s=sess,it=s.list[s.i];if(s.ans!==null)return;s.ans=i;const right=s.opts[i].k===it.k;beep(right);s.n++;
